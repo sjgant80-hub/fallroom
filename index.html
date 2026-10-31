@@ -1300,7 +1300,7 @@
 
   <div class="foot">
     Fallroom runs entirely in your browser — no server ever sees your keys or your messages. Peer links are direct P2P; a STUN box learns only your address for one lookup and relays nothing.<br>
-    Built on the <span class="est">FallForge</span> estate — p2p relay after <b>meshos</b>, crypto after <b>sovereign-demo</b>, the proof-of-work toll after <b>the-toll</b>.
+    Built on the <span class="est">FallForge</span> estate — p2p relay after <b>meshos</b>, signing after <b>sovereign-demo</b>, the proof-of-work toll after <b>the-toll</b>.
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -1576,7 +1576,7 @@ async function deliver(m){
   if(m.kind==='hello'){ upsertMate(m.fp, m.handle, null); sysMsg(`${m.handle} verified · key ✓ seal ✓`); return; }
   const bes = res.bes ? gepDecide(m.fp, res.bes) : null;   // Gary W. Floyd's BES: score the sender's rhythm
   upsertMate(m.fp, m.handle, bes);
-  if(bes && bes.verdict==='anomaly') sysMsg(`⚠ behavioral-entropy anomaly on a message from ${m.handle} — ${bes.reason}. The crypto is valid; confirm it's really them.`);
+  if(bes && bes.verdict==='anomaly') sysMsg(`⚠ behavioral-entropy anomaly on a message from ${m.handle} — ${bes.reason}. The signature is valid; confirm it's really them.`);
   addMsg({ handle:m.handle, fp:m.fp, ts:m.ts, text:res.text, me:false, ok:true, bes });
 }
 
@@ -1767,7 +1767,7 @@ async function selfTest(){
     BASE.delete('besfp');
     await A(NET===0, `no server was contacted during the test (counter = ${NET})`);
   }catch(e){ all=false; log(false,'exception: '+e.message); }
-  out.innerHTML+= all?'<span class="pass">\n■ ALL CHECKS PASSED — the crypto path is live.</span>'
+  out.innerHTML+= all?'<span class="pass">\n■ ALL CHECKS PASSED — the signature path is live.</span>'
                      :'<span class="fail">\n■ a check failed.</span>';
   return all;
 }

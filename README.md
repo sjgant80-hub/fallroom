@@ -27,12 +27,12 @@ Identity, authorization and audit all still pass the moment a key is stolen. Fal
 
 This implements **Behavioral Entropy Signatures** from *"GEP-Based Security: Behavioral Entropy Signatures for Cybersecurity and DevOps"* — **Gary W. Floyd, Lumiea Systems Research Division · ThunderStruck Service LLC**. Fallroom measures only the behavioural domain a browser can see (keystroke + cadence), not the network or authorization domains in the paper; the signature is bound into each message's own signature so no relay can forge it.
 
-Open the page and hit **Run self-test** to watch the whole crypto + BES path verify itself in front of you.
+Open the page and hit **Run self-test** to watch the whole signature + BES path verify itself in front of you.
 
 ## Use it
 
 Save `index.html`, open it (works off disk in Chrome/Edge, or from this link). Everyone: same **room name + passphrase** → *Derive room key* → confirm the three gold words match → trade the connect-blob over Signal → linked. It relays, so a chain of connections still delivers to everyone.
 
-Part of the **FallForge** estate — p2p relay after `meshos`, crypto after `sovereign-demo`, the proof-of-work toll after `the-toll`. Konomi.
+Part of the **FallForge** estate — p2p relay after `meshos`, signing after `sovereign-demo`, the proof-of-work toll after `the-toll`. Built on Konomi by Thomas Frumkin.
 
 <sub>This is a private tool; it ships `noindex` and asks not to be crawled.</sub>
