@@ -1219,7 +1219,8 @@
           <div id="roomOut" style="display:none; margin-top:13px">
             <div class="kv"><span class="kk">Key f/p</span><span class="vv fp" id="roomFp">—</span></div>
             <div class="words" id="roomWords"></div>
-            <p class="hint">Everyone with the same room name + passphrase derives the <b>same</b> key. Read the three words aloud to each other — if they match, you share the key and no one else can read the room. If they differ, someone typed something different.</p>
+            <p class="hint">Everyone with the same room name + passphrase derives the <b>same</b> key. Read the three words aloud to each other — if they match, you share the key; anyone without the passphrase cannot read the room. If they differ, someone typed something different.</p>
+            <p class="hint"><b>Honest limits.</b> The room is only as private as its passphrase: someone who captures your traffic can try guesses offline, so use a long one (four or more random words), shared in person or over Signal. A signature shows which tab sent a message, not who is at it: anyone with the room name and passphrase can join with a fresh identity, so check new peers by voice.</p>
             <div class="kv" style="margin-top:8px"><span class="kk">Seal</span><span class="vv" id="sealOut">—</span></div>
           </div>
         </div>
