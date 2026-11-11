@@ -1,0 +1,17 @@
+{
+  "name": "fallroom",
+  "version": "1.1.0",
+  "private": true,
+  "description": "A serverless, end-to-end encrypted peer-to-peer room for a small group, with a behavioural check on every message.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test kernel.test.mjs roomcase.test.mjs",
+    "gate": "node gate.mjs --witness ../witness/witness.mjs",
+    "verify-receipt": "node gate.mjs --verify"
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "kind": "fallroom.witness",
+ "v": 1,
+ "witness": {
+  "tag": "v0.6",
+  "commit": "f04fe3047e3d49b98c67713befd5b77182afa0d4",
+  "sha256": "9918297aa5f8fc4e1d26d9e6b25226f56102fdc04f0c634155bfcba1c086ef48"
+ },
+ "kernel": "kernel.mjs",
+ "kernelSha256": "7a1cc57f725be89fd26dd7175532fc162e18e87e8145545a48ea2409d7f55a75",
+ "tests": "node --test kernel.test.mjs",
+ "testsSha256": "4e0b0600e377157f73370e0a6e1b76f8daf22fd2c394c74460fc9f370440ea37",
+ "node": "v25.7.0",
+ "platform": "win32",
+ "total": 24,
+ "killed": 24,
+ "survived": [],
+ "ignored": [],
+ "capped": false,
+ "timeoutMs": 60000,
+ "clean": true,
+ "seconds": 16,
+ "rerun": "git clone https://github.com/sjgant80-hub/witness && git -C witness checkout v0.6 && node gate.mjs --witness witness/witness.mjs"
+}

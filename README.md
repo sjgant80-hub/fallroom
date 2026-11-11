@@ -29,6 +29,27 @@ This implements **Behavioral Entropy Signatures** from *"GEP-Based Security: Beh
 
 Open the page and hit **Run self-test** to watch the whole signature + BES path verify itself in front of you.
 
+## What is tested, and how
+
+- **The kernel.** Fallroom's own checks (the room's three words, the proof-of-work seed, the exact text each signature
+  covers, and the behavioural check) are the KERNEL block of `index.html`. `node build.mjs` copies it byte for byte into
+  `kernel.mjs`; CI fails if they differ, so the page runs the tested code.
+- **Tests and the mutation gate.** `kernel.test.mjs` pins every rule at its edge. witness v0.6 changed the kernel
+  24 times, one operator at a time, and the tests caught all 24: `receipts/witness.json` (kernel SHA-256
+  `7a1cc57f725be89f…`). Every exported function is fuzzed and never throws.
+- **The cost case** (`roomcase.mjs`) has its own tests and gate, from sourced figures only: the UK median wage (ONS) and
+  a team-chat seat price read from the vendor's UK pricing page (`data/seat.json`, with the date it was read).
+- **No network call.** The explainer's figures are embedded in the page at build time, so the privacy tripwire stays at 0.
+
+## Limits, plainly
+
+- The room is only as private as its passphrase: captured traffic can be guessed at offline. Use four or more random words.
+- A signature proves which tab sent a message, not who is at the keyboard.
+- The behavioural summary is measured by the sender's own browser: it catches a stolen key used on this page as it is,
+  not someone who also changes the page to send a fake summary. Messages under 8 keystrokes are not scored, and each
+  person's first 4 scored messages build their baseline, whoever types them.
+- Live only, a handful of people, nothing kept (no history, search or files). No independent security audit has been done.
+
 ## Use it
 
 Save `index.html`, open it (works off disk in Chrome/Edge, or from this link). Everyone: same **room name + passphrase** → *Derive room key* → confirm the three gold words match → trade the connect-blob over Signal → linked. It relays, so a chain of connections still delivers to everyone.

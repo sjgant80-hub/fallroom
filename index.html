@@ -1184,6 +1184,18 @@
     </div>
   </header>
 
+  <section class="card ex" id="start"><div class="hd"><div class="k">Start here</div></div><div class="bd">
+    <p><b>Fallroom is a private chat room for a small group</b> (two to six people) that runs entirely in your browsers: no server, no account, nothing stored. Messages go straight from one browser to another, encrypted with a key made from a passphrase only you share, and every message is signed.</p>
+    <ol>
+      <li>Each person opens this page and types a handle (panel 01).</li>
+      <li>Everyone types the same room name and passphrase and presses <b>Derive room key</b> (02). Read the three words aloud: if they match, you share the key.</li>
+      <li>One person presses <b>Create an invite</b> (03) and sends it over a channel you already trust, such as Signal; the other presses <b>I have an invite</b>, pastes it, and sends the reply back. Do this once for each person.</li>
+      <li>Chat (06). Each message shows whether its sender is typing like themselves (05).</li>
+      <li><b>Panic wipe</b> clears every key and reloads. Closing the tab does the same. <b>Run self-test</b> (04) checks the whole path in front of you.</li>
+    </ol>
+    <p>Below: <a href="#how">how it works</a> · <a href="#ex-words">words on this page</a> · <a href="#blueprint">blueprint</a> · <a href="#adoption">roll it out</a> · <a href="#business">for a business</a> · <a href="#ex-faq">FAQ</a></p>
+  </div></section>
+
   <div class="grid">
     <!-- LEFT -->
     <div class="col">
@@ -1219,7 +1231,7 @@
           <div id="roomOut" style="display:none; margin-top:13px">
             <div class="kv"><span class="kk">Key f/p</span><span class="vv fp" id="roomFp">—</span></div>
             <div class="words" id="roomWords"></div>
-            <p class="hint">Everyone with the same room name + passphrase derives the <b>same</b> key. Read the three words aloud to each other — if they match, you share the key; anyone without the passphrase cannot read the room. If they differ, someone typed something different.</p>
+            <p class="hint">Everyone with the same room name + passphrase derives the <b>same</b> key. Read the three words aloud to each other — if they match, you almost certainly share the key (two different keys show the same three words about 1 time in 250,000); anyone without the passphrase cannot read the room. If they differ, someone typed something different.</p>
             <p class="hint"><b>Honest limits.</b> The room is only as private as its passphrase: someone who captures your traffic can try guesses offline, so use a long one (four or more random words), shared in person or over Signal. A signature shows which tab sent a message, not who is at it: anyone with the room name and passphrase can join with a fresh identity, so check new peers by voice.</p>
             <div class="kv" style="margin-top:8px"><span class="kk">Seal</span><span class="vv" id="sealOut">—</span></div>
           </div>
@@ -1272,7 +1284,7 @@
             <div class="layer on" id="lyEph"><span class="li"></span><div><div class="lt">Ephemeral</div><div class="ls">nothing stored</div></div></div>
             <div class="layer gold" id="lyBes" style="grid-column:1/-1"><span class="li"></span><div><div class="lt">Behavioral entropy · the 4th pillar</div><div class="ls">are you behaving like yourself? — flags a valid-but-not-you message</div></div></div>
           </div>
-          <p class="hint">The 4th pillar implements <b>Behavioral Entropy Signatures</b> — Gary W. Floyd, Lumiea Systems Research Division · ThunderStruck Service LLC. Fallroom measures the behavioural domain only (keystroke &amp; message cadence), builds each person's baseline online, and <b>flags</b> a rhythm that diverges from theirs — it never blocks a cryptographically valid message.</p>
+          <p class="hint">The 4th pillar implements <b>Behavioral Entropy Signatures</b> — Gary W. Floyd, Lumiea Systems Research Division · ThunderStruck Service LLC. Fallroom measures the behavioural domain only (keystroke &amp; message cadence), builds each person's baseline online, and <b>flags</b> a rhythm that diverges from theirs — it never blocks a cryptographically valid message. Its limits, plainly: the rhythm summary is measured by the <b>sender's own browser</b>, so it catches a stolen key used on this page as it is, not someone who also changes the page to send a fake summary; messages under 8 keystrokes are not scored; and each person's first 4 scored messages build their baseline, whoever types them.</p>
           <div class="selftest" id="stOut"></div>
         </div>
       </section>
@@ -1298,6 +1310,108 @@
       </section>
     </div>
   </div>
+
+
+  <section class="card ex" id="how"><div class="hd"><h2>How it works</h2></div><div class="bd">
+    <svg class="ex-svg" viewBox="0 0 650 94" role="img" aria-label="passphrase never leaves, then room key PBKDF2, 310k, then encrypt AES-256-GCM, then sign seal Ed25519 proof of work, then straight to each peer WebRTC, then checked then rhythm"><rect x="4" y="12" width="99" height="70" rx="8" class="ex-b"/><text x="53.5" y="40" text-anchor="middle" class="ex-t">passphrase</text><text x="53.5" y="54" text-anchor="middle" class="ex-s">never leaves</text><line x1="103" y1="47" x2="111" y2="47" class="ex-l"/><rect x="111" y="12" width="99" height="70" rx="8" class="ex-b"/><text x="160.5" y="40" text-anchor="middle" class="ex-t">room key</text><text x="160.5" y="54" text-anchor="middle" class="ex-s">PBKDF2, 310k</text><line x1="210" y1="47" x2="218" y2="47" class="ex-l"/><rect x="218" y="12" width="99" height="70" rx="8" class="ex-b"/><text x="267.5" y="40" text-anchor="middle" class="ex-t">encrypt</text><text x="267.5" y="54" text-anchor="middle" class="ex-s">AES-256-GCM</text><line x1="317" y1="47" x2="325" y2="47" class="ex-l"/><rect x="325" y="12" width="99" height="70" rx="8" class="ex-b"/><text x="374.5" y="26" text-anchor="middle" class="ex-t">sign</text><text x="374.5" y="40" text-anchor="middle" class="ex-s">seal</text><text x="374.5" y="54" text-anchor="middle" class="ex-s">Ed25519</text><text x="374.5" y="68" text-anchor="middle" class="ex-s">proof of work</text><line x1="424" y1="47" x2="432" y2="47" class="ex-l"/><rect x="432" y="12" width="99" height="70" rx="8" class="ex-b"/><text x="481.5" y="33" text-anchor="middle" class="ex-t">straight to</text><text x="481.5" y="47" text-anchor="middle" class="ex-s">each peer</text><text x="481.5" y="61" text-anchor="middle" class="ex-s">WebRTC</text><line x1="531" y1="47" x2="539" y2="47" class="ex-l"/><rect x="539" y="12" width="99" height="70" rx="8" class="ex-b"/><text x="588.5" y="40" text-anchor="middle" class="ex-t">checked</text><text x="588.5" y="54" text-anchor="middle" class="ex-s">then rhythm</text></svg>
+    <ol>
+      <li><b>One room key, made in each browser.</b> Everyone turns the room name and passphrase into the same key (PBKDF2 with SHA-256, 310,000 rounds). The passphrase never leaves the browser. The three words are a fingerprint of the key.</li>
+      <li><b>One signing key each.</b> Each browser makes its own key pair (Ed25519, or ECDSA P-256 where Ed25519 is missing). It lives in memory only and is gone when the tab closes.</li>
+      <li><b>A direct link.</b> Browsers connect with WebRTC. You hand-carry one invite and one reply; a STUN server tells each browser its public address once and relays nothing.</li>
+      <li><b>Each message is sealed three ways.</b> It is encrypted with the room key (AES-256-GCM); signed by the sender over its id, time, fingerprint, ciphertext and behaviour summary; and carries a small proof-of-work seal bound to the room and the sender, so nothing can be posted into the room without the room key.</li>
+      <li><b>Each message is checked before it is shown.</b> The receiving browser checks the sender's fingerprint matches their key, then the seal, then the signature, then decrypts. Anything that fails is shown as a warning, never as a message.</li>
+      <li><b>Then the rhythm.</b> It compares how the sender typed with their own baseline and shows <i>self</i>, <i>warming</i>, <i>deviation</i>, <i>step-up</i> or <i>anomaly</i>. This is Gary W. Floyd's Behavioral Entropy Signatures (Lumiea Systems Research Division · ThunderStruck Service LLC). It flags; it never blocks.</li>
+    </ol>
+  </div></section>
+
+  <section class="card ex" id="ex-words"><div class="hd"><h2>Words on this page</h2></div><div class="bd"><dl>
+    <dt><b>Room key</b></dt><dd>The key every message is encrypted with. Everyone who types the same room name and passphrase makes the same key, in their own browser.</dd>
+    <dt><b>Fingerprint words</b></dt><dd>Three words taken from the room key's fingerprint, to read aloud. Two different keys show the same three words about 1 time in 250,000.</dd>
+    <dt><b>Signing key</b></dt><dd>Each person's own key, made in their browser, that signs every message they send. It proves which browser tab sent a message, not who is at the keyboard.</dd>
+    <dt><b>Proof-of-work seal</b></dt><dd>A small puzzle each sender solves once (a fraction of a second; the code notes 40 to 90 ms), worked from the room key and their own key. A message without a valid seal is refused, so nothing gets into the room without the room key.</dd>
+    <dt><b>WebRTC and STUN</b></dt><dd>WebRTC is how browsers talk to each other directly. A STUN server answers one question, "what is my public address?", and is never in the conversation.</dd>
+    <dt><b>Behavioural check</b></dt><dd>Is the sender typing like themselves? <i>self</i>: like their baseline. <i>warming</i>: their first 4 scored messages, building the baseline. <i>deviation</i>: a little different. <i>step-up</i>: their rhythm changed sharply since their last message. <i>anomaly</i>: very different, pasted rather than typed, or a summary that is not well formed. Under 8 keystrokes it says <i>ok</i>: too short to score.</dd>
+    <dt><b>Kernel</b></dt><dd>The small piece of code that holds fallroom's own checks: the fingerprint words, the seal seed, the exact text a signature covers, and the behavioural check. It is a block inside this page, copied byte for byte into <code>kernel.mjs</code> (the file the tests run).</dd>
+    <dt><b>Mutation gate</b></dt><dd>A test of the tests. <a href="https://github.com/sjgant80-hub/witness">witness</a> makes small deliberate changes to the kernel, one at a time: for example it turns <code>n &lt; 8</code> into <code>n &lt;= 8</code>, then runs the tests. Every change must make a test fail; a change no test notices has <i>survived</i>.</dd>
+    <dt><b>CI</b></dt><dd>Continuous integration: GitHub re-runs every test and both gates on its own computers on every change, and the runs are public.</dd>
+    <dt><b>MIT licence</b></dt><dd>An open-source licence: you may use, copy, change and build products with it, free, as long as the copyright notice stays.</dd>
+  </dl></div></section>
+
+  <section class="card ex" id="blueprint"><div class="hd"><h2>Blueprint</h2></div><div class="bd"><ul>
+    <li><b>One file.</b> The whole app is this page. There is no build step to run it and no server behind it.</li>
+    <li><b>The kernel.</b> Fallroom's own checks are the KERNEL block inside this page. <code>build.mjs</code> copies it byte for byte into <code>kernel.mjs</code>, and CI fails if the two ever differ, so the code you use is the code that is tested.</li>
+    <li><b>Tests.</b> <code>kernel.test.mjs</code> pins every rule at its edge: the 8-keystroke floor, the 4-message warm-up, each verdict's threshold in the whole per cents the page shows, and that no helper throws on garbage.</li>
+    <li><b>Mutation gate.</b> witness makes one small change to the kernel at a time and re-runs the tests; every change must make a test fail, which proves the tests check each of those points. From <a href="receipts/witness.json">receipts/witness.json</a>: <span id="ex-gate">reading the receipt…</span></li>
+    <li><b>The cost case below</b> is calculated by a separate small piece of code, <code>roomcase.mjs</code>, tested and mutation-gated the same way, in its own CI job.</li>
+    <li><b>What is not in the kernel.</b> The cryptography is the browser's own standard WebCrypto (PBKDF2, AES-GCM, Ed25519), and the connection is the browser's WebRTC. The proof-of-work is a small WebAssembly module embedded in the page.</li>
+    <li><b>CI</b> re-runs all of it on GitHub's computers on every change: <a href="https://github.com/sjgant80-hub/fallroom/actions">every run, in public</a>.</li>
+  </ul></div></section>
+
+  <section class="card ex" id="adoption"><div class="hd"><h2>Roll it out</h2></div><div class="bd"><ol>
+    <li><b>Pick the group:</b> two to six people who already have a channel they trust (Signal, or in person) to pass invites on.</li>
+    <li><b>Agree a room name and a long passphrase</b>, four or more random words, in person or over Signal. Never in the open.</li>
+    <li><b>Each person opens the page</b>, from GitHub Pages or a copy on your own intranet served over HTTPS (the browser's cryptography only runs on a secure page), and presses <b>Run self-test</b>.</li>
+    <li><b>Connect</b>: one person invites each of the others, and you read the three words aloud.</li>
+    <li><b>Use it for live sessions.</b> Nothing is kept, so anything that must be kept goes into your normal records afterwards.</li>
+  </ol></div></section>
+
+  <section class="card ex" id="business"><div class="hd"><h2>For a business</h2></div><div class="bd">
+    <p>Fallroom is for a small group that talks live about something that must not sit on any provider's server: an incident call, a deal team, a board subgroup, a build cell. No provider holds the conversation, so none can lose it or be made to hand it over.</p>
+    <ul>
+      <li><b>CEO.</b> A conversation no provider can hand over, because none ever holds it.</li>
+      <li><b>CFO.</b> No licence and no seats. The cost case below is honest that on cost alone it is close: its case is privacy, not price.</li>
+      <li><b>COO.</b> Nothing to install, administer or renew: the page is one file.</li>
+      <li><b>CTO / CISO.</b> End-to-end encryption with a key from a shared passphrase, signed and sealed messages, nothing stored. Fallroom's own checks are a tested, mutation-gated kernel; the cryptography is the browser's standard WebCrypto.</li>
+      <li><b>Legal and compliance.</b> Nothing is stored anywhere, so there is nothing to retain, disclose or breach; which also means it cannot be your record of a decision.</li>
+      <li><b>The teams.</b> Open a page, type a passphrase, swap one invite.</li>
+    </ul>
+    <h3>The cost case, on your numbers</h3>
+    <p>A paid channel costs people × the seat price × 12 a year. Fallroom costs the minutes someone spends opening the room and passing invites, every session, at the UK median hourly wage. The seat is at its listed price, not rising; staff time leaves on-costs out. Change any box and the table recalculates as you type.</p>
+    <div class="ex-form">
+      <label>People in the group<input type="number" id="rc-people" min="1" max="50" step="1" value="6"></label>
+      <label>Sessions a week<input type="number" id="rc-sessions" min="0" step="1" value="5"></label>
+      <label>Minutes to open the room each session, all of you<input type="number" id="rc-setup" min="0" step="0.5" value="4"></label>
+      <label>Years<input type="number" id="rc-years" min="1" max="10" step="1" value="3"></label>
+    </div>
+    <p id="rc-why" role="alert"></p>
+    <p class="big" id="rc-big"></p>
+    <div class="ex-wrap"><table><thead><tr><th>year</th><th>paid channel</th><th>fallroom setup time</th><th>saved</th></tr></thead><tbody id="rc-rows"></tbody></table></div>
+    <p id="rc-sources"></p>
+    <h3>Against what you do now</h3>
+    <ul>
+      <li><b>A paid team chat</b> (Slack, Teams). It works for everyone and keeps history and search, and the provider holds every message on its servers.</li>
+      <li><b>Signal or WhatsApp groups.</b> End-to-end encrypted and convenient; tied to phone numbers, with the service's servers carrying the messages.</li>
+      <li><b>A video call.</b> The meeting provider carries the stream.</li>
+    </ul>
+    <h3>Security, data protection and deployment</h3>
+    <ul>
+      <li>Nothing is stored: no server, no database, no log. Keys live in the tab's memory, and closing the tab or <b>Panic wipe</b> ends them.</li>
+      <li>The invite carries your public IP address, not your key or any message. Send it over a channel you trust.</li>
+      <li>Run it from GitHub Pages, or from your own intranet over HTTPS, unchanged. On one network it needs nothing outside it; across networks it asks a STUN server for your address once.</li>
+      <li>We collect nothing: messages go only between your browsers.</li>
+    </ul>
+    <h3>Support and ownership</h3>
+    <p>Supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>; start through that site. Support, any service level, warranty and liability are agreed per deployment, in each deployment's agreement. The software is MIT and keeps running without us.</p>
+    <h3>Where it stops, answered straight</h3>
+    <ul>
+      <li><b>The passphrase is the lock.</b> Someone who captures your traffic can try guesses offline; use four or more random words.</li>
+      <li><b>A signature proves a tab, not a person.</b> Someone at an unlocked machine can send as you.</li>
+      <li><b>The behavioural check trusts the sender's browser.</b> It catches a stolen key used on this page as it is, not someone who also changes the page to send a fake summary. Messages under 8 keystrokes are not scored, and each person's first 4 scored messages build their baseline, whoever types them.</li>
+      <li><b>Live only.</b> Everyone must be online at the same time; nothing is kept, so there is no history, search or file sharing.</li>
+      <li><b>A handful of people.</b> Every peer connects to every other; it is built for a small group, not a company.</li>
+      <li><b>No independent security audit</b> has been done.</li>
+    </ul>
+    <h3>The case for the board</h3>
+    <p>A private, live conversation that no provider can be made to hand over, because none holds it; no licence and nothing to administer; its own checks are tested, and their tests tested. It is for small, sensitive, live conversations, not a replacement for the company's chat.</p>
+  </div></section>
+
+  <section class="card ex" id="ex-faq"><div class="hd"><h2>FAQ</h2></div><div class="bd"><dl>
+    <dt><b>Who can read the room?</b></dt><dd>Anyone with the room name and the passphrase. No one else, including us.</dd>
+    <dt><b>What if we lose the passphrase?</b></dt><dd>Nothing is stored, so nothing is lost: agree a new one and open a new room.</dd>
+    <dt><b>What does the behavioural check keep of my typing?</b></dt><dd>Only the gaps between key presses are measured, in this page, never which keys. What leaves with a message is a summary: six bucket shares, one entropy figure and a few counts.</dd>
+    <dt><b>Does it work on phones?</b></dt><dd>In any current browser with WebRTC. Where the browser lacks Ed25519 it uses ECDSA P-256 instead.</dd>
+    <dt><b>Does it need an account or the internet?</b></dt><dd>No account. On one network, nothing outside it; across networks, one STUN address lookup per person.</dd>
+  </dl></div></section>
 
   <div class="foot">
     Fallroom runs entirely in your browser — no server ever sees your keys or your messages. Peer links are direct P2P; a STUN box learns only your address for one lookup and relays nothing.<br>
@@ -1338,15 +1452,94 @@ async function sha256(bytes){ return new Uint8Array(await crypto.subtle.digest('
 function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),1800); }
 
 // deterministic 3-word fingerprint from bytes (visual key-match aid)
+/* ==== KERNEL:BEGIN — fallroom's checks; build.mjs copies this block byte for byte into kernel.mjs (tested, mutation-gated) ==== */
+// The room words, the seal seed, the exact text a signature covers, and Gary W. Floyd's behavioural entropy check.
+// The page calls this same code. No DOM, no network, no clock.
 const WORDS = ("falcon ember cobalt onyx harbor cipher raven quartz vector delta atlas nomad "
  +"pixel gamma helix ridge lunar signal amber flint drift crown zephyr bishop tundra glass "
  +"cedar iron mirror pulse anvil vault sable orbit north gable ozone kelp maple thorn "
  +"basalt cove ledger nova prism quill relay stark tidal umber vertex willow xenon yield zinc "
  +"argon boron carbon dune echo fjord grove hollow").trim().split(/\s+/);
-function words3(u8){ return [u8[0]%WORDS.length, u8[1]%WORDS.length, u8[2]%WORDS.length].map(i=>WORDS[i]); }
+// a byte array of at least n bytes (a Uint8Array, or a plain array as in the tests)
+const isBytes = (u8, n) => !!u8 && typeof u8 === 'object' && typeof u8.length === 'number' && u8.length >= n;
+// three words from the first three bytes of the room key's verifier, read aloud to confirm a shared key;
+// anything shorter gives no words
+function words3(u8){ if(!isBytes(u8, 3)) return []; return [u8[0]%WORDS.length, u8[1]%WORDS.length, u8[2]%WORDS.length].map(i=>WORDS[i]); }
 
 // u64 (BigInt) from first 8 bytes, for the WASM seed
-const u64 = u8 => { let v=0n; for(let i=0;i<8;i++) v=(v<<8n)|BigInt(u8[i]); return BigInt.asUintN(64,v); };
+// anything that is not 8 bytes or more gives 0n; a byte outside 0..255 counts as its low 8 bits
+const u64 = u8 => { if(!isBytes(u8, 8)) return 0n; let v=0n; for(let i=0;i<8;i++) v=(v<<8n)|BigInt((u8[i]|0)&255); return BigInt.asUintN(64,v); };
+// pieces that are not byte arrays are left out
+function concat(...arrs){ const ok=arrs.filter(a=>isBytes(a, 0)); let n=0; for(const a of ok) n+=a.length; const o=new Uint8Array(n); let i=0; for(const a of ok){ o.set(a,i); i+=a.length; } return o; }
+// the proof-of-work seed: the room's half XOR the sender's half, so a seal is bound to one room and one key
+function sealSeed(roomBase, pubRaw){ return BigInt.asUintN(64, (typeof roomBase === 'bigint' ? roomBase : 0n) ^ u64(pubRaw)); }
+
+// The exact text each message's signature covers: every field a relay could change, the behaviour summary included.
+// It never throws: anything that is not a readable envelope gives '' (which no signature covers).
+function boundText(m){
+  try { return [m.id, m.ts, m.fp, m.iv, m.ct, JSON.stringify(m.bes || null)].join('|'); } catch(e) { return ''; }
+}
+
+/* ===== Behavioral Entropy Signatures — Gary W. Floyd's GEP fourth pillar =====
+   Adapts "GEP-Based Security: Behavioral Entropy Signatures for Cybersecurity and DevOps" — Gary W. Floyd,
+   Lumiea Systems Research Division · ThunderStruck Service LLC — to an in-room check. A browser can only see the
+   BEHAVIOURAL domain: keystroke timing and message cadence. Raw keystrokes never leave the device; only this coarse
+   summary does, bound into the message's signature. k / eps / thresholds are tuned here, not from the paper. It
+   FLAGS divergence to the humans; it never drops a cryptographically valid message. */
+const BES_EDGES=[50,100,200,400,800];                 // ms -> 6 buckets
+// BES_EDGES[5] is undefined and d >= undefined is false, so the loop stops at the last bucket
+function besHist(t){ const h=[0,0,0,0,0,0]; if(!Array.isArray(t)) t=[];
+  for(const d of t){ let i=0; while(d>=BES_EDGES[i]) i++; h[i]++; }
+  const n=t.length||1; return h.map(x=>x/n); }
+function shannon(p){ let H=0; if(Array.isArray(p)) for(const x of p) if(x>0) H-=x*Math.log(x); return H; }   // nats
+// one message's typing summary, from the keystroke record { t: gaps in ms, corr: corrections, chars: keys typed }
+function besSummary(keys, textLen){
+  if(!keys || typeof keys!=='object' || !Array.isArray(keys.t)) keys={ t:[], corr:0, chars:0 };   // nothing typed
+  const t=keys.t.slice(); const p=besHist(t);
+  const paste=(textLen>=12 && keys.chars<=Math.ceil(textLen*0.35))?1:0;
+  const s=t.slice().sort((a,b)=>a-b); const mps=s.length?Math.round(s[s.length>>1]):0;
+  return { h:Math.round(shannon(p)*1000), hist:p.map(x=>Math.round(x*1000)), n:keys.chars, corr:keys.corr, paste, mps };
+}
+// Jensen-Shannon divergence of two per-mille histograms -> similarity in [0,1]. q is the mixture m, and m[i] is at
+// least p[i]/2, so m[i] > 0 wherever p[i] > 0: only p needs checking.
+function besSimilarity(aH,bH){
+  if(!Array.isArray(aH) || !Array.isArray(bH) || aH.length!==bH.length) return 0;   // nothing in common to compare
+  const a=aH.map(x=>x/1000), b=bH.map(x=>x/1000), m=a.map((x,i)=>(x+b[i])/2);
+  const kl=(p,q)=>{ let s=0; for(let i=0;i<p.length;i++) if(p[i]>0) s+=p[i]*Math.log(p[i]/q[i]); return s; };
+  return Math.max(0, 1-(0.5*kl(a,m)+0.5*kl(b,m))/Math.LN2);
+}
+const GEP = { k:6, eps:150, warm:4 };   // eps in milli-nats
+// a summary as it must arrive from a peer: six finite per-mille numbers and finite counts. Anything else is malformed.
+function besValid(sig){
+  return !!sig && typeof sig === 'object' && Array.isArray(sig.hist) && sig.hist.length === 6 &&
+    sig.hist.every(x => Number.isFinite(x)) && Number.isFinite(sig.h) && Number.isFinite(sig.n);
+}
+// The verdict for one message, against the sender's baseline in BASE (fp -> { hist, h, count, lastH }), which it
+// updates. A and E are whole per cents and dS is milli-nats: the verdict follows the same numbers the page shows.
+function gepDecide(BASE, fp, sig){
+  if(!besValid(sig)) return { verdict:'anomaly', reason:'malformed behaviour summary', A:0, E:100, dS:0 };
+  if(sig.paste) return { verdict:'anomaly', reason:'pasted, not typed', A:0, E:100, dS:0 };
+  if(sig.n < 8) return { verdict:'weak', reason:'too short to score', A:100, E:0, dS:0 };
+  let base=BASE.get(fp);
+  if(!base){ BASE.set(fp,{ hist:sig.hist.slice(), h:sig.h, count:1, lastH:sig.h });
+    return { verdict:'warming', reason:'building baseline', A:100, E:0, dS:0 }; }
+  const A = Math.round(besSimilarity(sig.hist, base.hist)*100);
+  const E = Math.round(100/(1+Math.exp(-GEP.k*(Math.abs(sig.h-base.h)/1000 - GEP.eps/1000))));
+  const dS = Math.abs(sig.h-base.lastH);
+  let verdict, reason;
+  if(base.count < GEP.warm){ verdict='warming'; reason='building baseline'; }
+  else if(E<30 && A>70){ verdict='self'; reason='behaving like themselves'; }
+  else if(dS>800){ verdict='stepup'; reason='rapid rhythm change'; }
+  else if(E<60 && A>50){ verdict='deviation'; reason='minor deviation'; }
+  else { verdict='anomaly'; reason='entropy signature diverges'; }
+  if(verdict==='self'||verdict==='warming'){        // never let a hostile message teach the baseline
+    const a=0.25; base.hist=base.hist.map((x,i)=>Math.round(x*(1-a)+sig.hist[i]*a));
+    base.h=Math.round(base.h*(1-a)+sig.h*a); base.count++;
+  }
+  base.lastH=sig.h;
+  return { verdict, reason, A, E, dS };
+}
+/* ==== KERNEL:END ==== */
 
 /* ============================ 2 · WASM proof-of-work ============================ */
 const POW_B64 = "AGFzbQEAAAABDgJgAX4BfmAEfn9+fgF+AwQDAAABBw8CA21peAABBWdyaW5kAAIKkwEDSAEBfiAAQpX4qfqXt96bnn98IQEgASABQh6IhUK5y5Pn0e2RrL9/fiEBIAEgAUIbiIVC66PEmbG3kuiUf34hASABIAFCH4iFCwYAIAAQAAtBAQN+IAIhBELAACABrX0hBgJAA0AgACAEhRAAIAaIUARAIAQPCyAEQgF8IQQgBUIBfCEFIAUgA1oNAQwACwtCfws=";
@@ -1406,8 +1599,6 @@ async function armRoom(name, pass){
   bits.fill(0);
   ROOM.armed = true;
 }
-function concat(...arrs){ let n=0; for(const a of arrs) n+=a.length; const o=new Uint8Array(n); let i=0; for(const a of arrs){ o.set(a,i); i+=a.length; } return o; }
-function sealSeed(roomBase, pubRaw){ return BigInt.asUintN(64, roomBase ^ u64(pubRaw)); } // sync fp of pub via first 8 bytes of raw is fine as domain sep
 async function mySeal(){
   const seed = sealSeed(ROOM.seedBase, await sha256(ID.pubRaw));
   ROOM.seal = powGrind(seed);
@@ -1428,8 +1619,7 @@ async function decryptMsg(ivB64, ctB64){
 async function seal_envelope(kind, text, bes){
   const { iv, ct } = await encryptMsg(text);
   const id = rid(), ts = Date.now();
-  const besStr = JSON.stringify(bes||null);
-  const bound = enc.encode([id,ts,ID.fp,iv,ct,besStr].join('|'));
+  const bound = enc.encode(boundText({ id, ts, fp:ID.fp, iv, ct, bes }));
   const sig = await idSign(bound);
   return { v:1, kind, id, ts, handle:$('#handle').value.trim()||'anon', fp:ID.fp,
            alg:ID.alg, pub:b64(ID.pubRaw), seal:String(ROOM.seal), iv, ct, bes:bes||null, sig:b64(sig) };
@@ -1443,7 +1633,7 @@ async function open_envelope(m){
     const seed = sealSeed(ROOM.seedBase, await sha256(pubRaw));
     if(!powVerify(seed, BigInt(m.seal))) return {ok:false, reason:'invalid proof-of-work seal'};
     const pubKey = await importPub(pubRaw, m.alg);
-    const bound = enc.encode([m.id,m.ts,m.fp,m.iv,m.ct,JSON.stringify(m.bes||null)].join('|'));
+    const bound = enc.encode(boundText(m));
     const verified = await idVerify(pubKey, m.alg, unb64(m.sig), bound);
     if(!verified) return {ok:false, reason:'signature failed'};
     const text = await decryptMsg(m.iv, m.ct);   // throws if wrong key / tampered
@@ -1470,47 +1660,8 @@ function besKeydown(e){
   }
 }
 function besReset(){ KEYS.t=[]; KEYS.corr=0; KEYS.chars=0; KEYS._last=null; }
-const BES_EDGES=[50,100,200,400,800];                 // ms -> 6 buckets
-function besHist(t){ const h=[0,0,0,0,0,0];
-  for(const d of t){ let i=0; while(i<BES_EDGES.length && d>=BES_EDGES[i]) i++; h[i]++; }
-  const n=t.length||1; return h.map(x=>x/n); }
-function shannon(p){ let H=0; for(const x of p) if(x>0) H-=x*Math.log(x); return H; }   // nats
-function besSign(textLen){
-  const t=KEYS.t.slice(); const p=besHist(t);
-  const paste=(textLen>=12 && KEYS.chars<=Math.ceil(textLen*0.35))?1:0;
-  const s=t.slice().sort((a,b)=>a-b); const mps=s.length?Math.round(s[s.length>>1]):0;
-  return { h:Math.round(shannon(p)*1000), hist:p.map(x=>Math.round(x*1000)), n:KEYS.chars, corr:KEYS.corr, paste, mps };
-}
-// Jensen-Shannon divergence of two per-mille histograms -> similarity in [0,1]
-function besSimilarity(aH,bH){
-  const a=aH.map(x=>x/1000), b=bH.map(x=>x/1000), m=a.map((x,i)=>(x+b[i])/2);
-  const kl=(p,q)=>{ let s=0; for(let i=0;i<p.length;i++) if(p[i]>0&&q[i]>0) s+=p[i]*Math.log(p[i]/q[i]); return s; };
-  return Math.max(0, 1-(0.5*kl(a,m)+0.5*kl(b,m))/Math.LN2);
-}
+function besSign(textLen){ return besSummary(KEYS, textLen); }   // the kernel's summary of this message's typing
 const BASE = new Map();                 // fp -> { hist:[6], h(milli-nats), count, lastH }
-const GEP = { k:6, eps:150, warm:4 };   // eps in milli-nats
-function gepDecide(fp, sig){
-  if(sig.paste) return { verdict:'anomaly', reason:'pasted, not typed', A:0, E:100, dS:0 };
-  if(sig.n < 8) return { verdict:'weak', reason:'too short to score', A:100, E:0, dS:0 };
-  let base=BASE.get(fp);
-  if(!base){ BASE.set(fp,{ hist:sig.hist.slice(), h:sig.h, count:1, lastH:sig.h });
-    return { verdict:'warming', reason:'building baseline', A:100, E:0, dS:0 }; }
-  const A = besSimilarity(sig.hist, base.hist);
-  const E = 1/(1+Math.exp(-GEP.k*(Math.abs(sig.h-base.h)/1000 - GEP.eps/1000)));
-  const dS = Math.abs(sig.h-base.lastH)/1000;
-  let verdict, reason;
-  if(base.count < GEP.warm){ verdict='warming'; reason='building baseline'; }
-  else if(E<0.3 && A>0.7){ verdict='self'; reason='behaving like themselves'; }
-  else if(dS>0.8){ verdict='stepup'; reason='rapid rhythm change'; }
-  else if(E<0.6 && A>0.5){ verdict='deviation'; reason='minor deviation'; }
-  else { verdict='anomaly'; reason='entropy signature diverges'; }
-  if(verdict==='self'||verdict==='warming'){        // never let a hostile message teach the baseline
-    const a=0.25; base.hist=base.hist.map((x,i)=>Math.round(x*(1-a)+sig.hist[i]*a));
-    base.h=Math.round(base.h*(1-a)+sig.h*a); base.count++;
-  }
-  base.lastH=sig.h;
-  return { verdict, reason, A:Math.round(A*100), E:Math.round(E*100), dS:Math.round(dS*1000) };
-}
 const BES_STYLE={ self:['self ✓','on'], warming:['warming','off'], weak:['ok','off'],
   deviation:['deviation','warn'], stepup:['step-up','warn'], anomaly:['⚠ anomaly','bad'] };
 
@@ -1575,7 +1726,7 @@ async function deliver(m){
   const res = await open_envelope(m);
   if(!res.ok){ addMsg({ handle:m.handle, fp:m.fp, ts:m.ts, text:'⚠ '+res.reason, me:false, ok:false }); return; }
   if(m.kind==='hello'){ upsertMate(m.fp, m.handle, null); sysMsg(`${m.handle} verified · key ✓ seal ✓`); return; }
-  const bes = res.bes ? gepDecide(m.fp, res.bes) : null;   // Gary W. Floyd's BES: score the sender's rhythm
+  const bes = res.bes ? gepDecide(BASE, m.fp, res.bes) : null;   // Gary W. Floyd's BES: score the sender's rhythm
   upsertMate(m.fp, m.handle, bes);
   if(bes && bes.verdict==='anomaly') sysMsg(`⚠ behavioral-entropy anomaly on a message from ${m.handle} — ${bes.reason}. The signature is valid; confirm it's really them.`);
   addMsg({ handle:m.handle, fp:m.fp, ts:m.ts, text:res.text, me:false, ok:true, bes });
@@ -1754,17 +1905,19 @@ async function selfTest(){
     await A(!t4.ok, 'a different passphrase cannot decrypt the room');
     Object.assign(ID, idSave); Object.assign(ROOM, rsave);   // restore live identity + room state
     // relay dedup
-    const before=SEEN.size; SEEN.add('dup-x'); onWire({dc:null}, JSON.stringify({id:'dup-x',kind:'sys'}));
-    await A(true, 'relay layer de-dupes already-seen messages');
+    SEEN.add('dup-x'); const shown=stream.childElementCount; onWire({dc:null}, JSON.stringify({id:'dup-x',kind:'sys'}));
+    await new Promise(r=>setTimeout(r,50));
+    await A(stream.childElementCount===shown, 'relay layer de-dupes already-seen messages (a repeated message id is not shown again)');
     // --- Behavioral Entropy Signatures (Gary W. Floyd's GEP 4th pillar) ---
     const hHum=[80,180,320,240,120,60]; const Hn=a=>shannon(a.map(x=>x/1000));
     const mkSig=(hist,paste=0,n=20)=>({ h:Math.round(Hn(hist)*1000), hist, n, corr:1, paste, mps:180 });
     BASE.delete('besfp');
-    for(let i=0;i<5;i++) gepDecide('besfp', mkSig(hHum));
-    await A(true, 'BES baseline warms online, no training corpus (Gary W. Floyd · ThunderStruck Service LLC)');
-    await A(gepDecide('besfp', mkSig(hHum)).verdict==='self', 'BES accepts a message that matches the operator rhythm');
-    await A(['anomaly','deviation','stepup'].includes(gepDecide('besfp', mkSig([0,0,1000,0,0,0])).verdict), 'BES flags scripted-regular timing (attacker too regular)');
-    await A(gepDecide('besfp', mkSig(hHum,1,3)).verdict==='anomaly', 'BES flags a pasted, not typed, message');
+    const warm=[]; for(let i=0;i<5;i++) warm.push(gepDecide(BASE, 'besfp', mkSig(hHum)).verdict);
+    await A(warm.slice(0,4).every(v=>v==='warming') && warm[4]==='self', 'BES baseline warms online over 4 messages, no training corpus (Gary W. Floyd · ThunderStruck Service LLC)');
+    await A(gepDecide(BASE, 'besfp', mkSig(hHum)).verdict==='self', 'BES accepts a message that matches the operator rhythm');
+    await A(['anomaly','deviation','stepup'].includes(gepDecide(BASE, 'besfp', mkSig([0,0,1000,0,0,0])).verdict), 'BES flags scripted-regular timing (attacker too regular)');
+    await A(gepDecide(BASE, 'besfp', mkSig(hHum,1,3)).verdict==='anomaly', 'BES flags a pasted, not typed, message');
+    await A(gepDecide(BASE, 'besfp', {}).verdict==='anomaly', 'BES treats a malformed summary from a peer as an anomaly, and never throws');
     BASE.delete('besfp');
     await A(NET===0, `no server was contacted during the test (counter = ${NET})`);
   }catch(e){ all=false; log(false,'exception: '+e.message); }
@@ -1843,5 +1996,29 @@ function paintLayers(){
   natCheck();   // reflect the default STUN mode from load
 })();
 </script>
+
+<style>
+  .ex{margin-top:16px}
+  .ex .bd{padding:14px 16px}
+  .ex h2{font-size:15px;margin:0;color:var(--gold)}
+  .ex h3{font-size:13.5px;margin:18px 0 6px;color:var(--ink)}
+  .ex p, .ex li, .ex dd{color:var(--dim);line-height:1.55}
+  .ex b{color:var(--ink)}
+  .ex ol, .ex ul{padding-left:1.3em} .ex li{margin:.35em 0}
+  .ex dt{margin-top:10px} .ex dd{margin:4px 0 0 0}
+  .ex .ex-svg{width:100%;height:auto;margin:6px 0}
+  .ex-b{fill:none;stroke:var(--gold);stroke-width:1.3} .ex-t{fill:var(--ink);font-size:11.5px;font-family:inherit}
+  .ex-s{fill:var(--dim);font-size:10px;font-family:inherit} .ex-l{stroke:var(--dim);stroke-width:1.3}
+  .ex table{border-collapse:collapse;width:100%;font-size:13px} .ex th,.ex td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;color:var(--dim)}
+  .ex .ex-wrap{overflow-x:auto}
+  .ex-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px;margin:10px 0}
+  .ex-form label{font-size:12.5px;color:var(--dim)} .ex-form input{width:100%;box-sizing:border-box;margin-top:4px}
+  .ex .big{color:var(--ink);font-weight:600}
+  .ex a{color:var(--gold)}
+</style>
+<!-- ⟦ROOM-DATA-BEGIN⟧ generated by build.mjs from receipts/witness.json, the vendored basis and data/seat.json -->
+<script type="application/json" id="room-data">{"receipt":{"kind":"fallroom.witness","v":1,"witness":{"tag":"v0.6","commit":"f04fe3047e3d49b98c67713befd5b77182afa0d4","sha256":"9918297aa5f8fc4e1d26d9e6b25226f56102fdc04f0c634155bfcba1c086ef48"},"kernel":"kernel.mjs","kernelSha256":"7a1cc57f725be89fd26dd7175532fc162e18e87e8145545a48ea2409d7f55a75","tests":"node --test kernel.test.mjs","testsSha256":"4e0b0600e377157f73370e0a6e1b76f8daf22fd2c394c74460fc9f370440ea37","node":"v25.7.0","platform":"win32","total":24,"killed":24,"survived":[],"ignored":[],"capped":false,"timeoutMs":60000,"clean":true,"seconds":16,"rerun":"git clone https://github.com/sjgant80-hub/witness && git -C witness checkout v0.6 && node gate.mjs --witness witness/witness.mjs"},"basis":{"wageMedianHourly":{"value":19.67,"unit":"GBP per hour","what":"ONS ASHE 2025: median hourly earnings excluding overtime, full-time employees, UK","source":"https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/annualsurveyofhoursandearnings/2025","via":"estate basis 2026-09-29"}},"seat":{"what":"Slack Pro, the vendor's UK list price, per user per month, billed monthly (read 11 November 2026; the page does not say whether VAT is included)","value":5.75,"unit":"GBP per user per month","source":"https://www.salesforce.com/uk/slack/pricing/","read":"2026-11-11"}}</script>
+<!-- ⟦ROOM-DATA-END⟧ -->
+<script type="module" src="explain-room.mjs"></script>
 </body>
 </html>

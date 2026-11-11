@@ -1,0 +1,45 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: one source of truth (the live page's KERNEL block = kernel.mjs)
+        run: node build.mjs --check
+      - name: tests (the kernel and the cost case)
+        run: npm test
+      - name: the committed mutation receipt is for this kernel and these tests
+        run: node gate.mjs --verify
+  witness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: witness v0.6 mutation gate on the kernel (every mutant), and every export fuzzed
+        uses: sjgant80-hub/witness@v0.6
+        with:
+          files: kernel.mjs
+          test-command: node --test kernel.test.mjs
+          cap: 100000
+          node-version: 20
+          fuzz: kernel.mjs:isBytes kernel.mjs:words3 kernel.mjs:u64 kernel.mjs:concat kernel.mjs:sealSeed kernel.mjs:boundText kernel.mjs:besHist kernel.mjs:shannon kernel.mjs:besSummary kernel.mjs:besSimilarity kernel.mjs:besValid kernel.mjs:gepDecide
+  witness-roomcase:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: witness v0.6 mutation gate on the cost case (every mutant)
+        uses: sjgant80-hub/witness@v0.6
+        with:
+          files: roomcase.mjs
+          test-command: node --test roomcase.test.mjs
+          cap: 100000
+          node-version: 20
+          fuzz: roomcase.mjs:roomCase roomcase.mjs:figures roomcase.mjs:sourcesOf
