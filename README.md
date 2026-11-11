@@ -43,7 +43,10 @@ Open the page and hit **Run self-test** to watch the whole signature + BES path 
 
 ## Limits, plainly
 
-- The room is only as private as its passphrase: captured traffic can be guessed at offline. Use four or more random words.
+- The room is only as private as its passphrase: everyone you connect receives the encrypted messages, even with the
+  wrong passphrase, and can try guesses offline (each guess costs 310,000 rounds of PBKDF2). Use four or more random words.
+- Links are made by hand, one invite and one reply each; messages are passed along the links, so a chain reaches
+  everyone. A dropped connection does not reconnect by itself.
 - A signature proves which tab sent a message, not who is at the keyboard.
 - The behavioural summary is measured by the sender's own browser: it catches a stolen key used on this page as it is,
   not someone who also changes the page to send a fake summary. Messages under 8 keystrokes are not scored, and each

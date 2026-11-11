@@ -1191,7 +1191,8 @@
       <li>Everyone types the same room name and passphrase and presses <b>Derive room key</b> (02). Read the three words aloud: if they match, you share the key.</li>
       <li>One person presses <b>Create an invite</b> (03) and sends it over a channel you already trust, such as Signal; the other presses <b>I have an invite</b>, pastes it, and sends the reply back. Do this once for each person.</li>
       <li>Chat (06). Each message shows whether its sender is typing like themselves (05).</li>
-      <li><b>Panic wipe</b> clears every key and reloads. Closing the tab does the same. <b>Run self-test</b> (04) checks the whole path in front of you.</li>
+      <li><b>Panic wipe</b> clears every key and reloads. Closing the tab does the same.</li>
+      <li><b>Run self-test</b> (panel 04) runs 14 checks in your browser: the proof-of-work, the room key, a message through encrypt, sign, seal, verify and decrypt; that a tampered message, a bad seal and a wrong passphrase are refused; that a repeated message is not shown twice; the behavioural check; and that no server was contacted.</li>
     </ol>
     <p>Below: <a href="#how">how it works</a> · <a href="#ex-words">words on this page</a> · <a href="#blueprint">blueprint</a> · <a href="#adoption">roll it out</a> · <a href="#business">for a business</a> · <a href="#ex-faq">FAQ</a></p>
   </div></section>
@@ -1232,7 +1233,7 @@
             <div class="kv"><span class="kk">Key f/p</span><span class="vv fp" id="roomFp">—</span></div>
             <div class="words" id="roomWords"></div>
             <p class="hint">Everyone with the same room name + passphrase derives the <b>same</b> key. Read the three words aloud to each other — if they match, you almost certainly share the key (two different keys show the same three words about 1 time in 250,000); anyone without the passphrase cannot read the room. If they differ, someone typed something different.</p>
-            <p class="hint"><b>Honest limits.</b> The room is only as private as its passphrase: someone who captures your traffic can try guesses offline, so use a long one (four or more random words), shared in person or over Signal. A signature shows which tab sent a message, not who is at it: anyone with the room name and passphrase can join with a fresh identity, so check new peers by voice.</p>
+            <p class="hint"><b>Honest limits.</b> The room is only as private as its passphrase: everyone you connect receives the encrypted messages, even with the wrong passphrase, and can try guesses offline (each guess costs 310,000 rounds of PBKDF2), so use a long one (four or more random words), shared in person or over Signal. A signature proves which browser tab sent a message, not which person is typing in it, and anyone with the room name and passphrase can join with a new identity: check a new person by voice.</p>
             <div class="kv" style="margin-top:8px"><span class="kk">Seal</span><span class="vv" id="sealOut">—</span></div>
           </div>
         </div>
@@ -1284,7 +1285,7 @@
             <div class="layer on" id="lyEph"><span class="li"></span><div><div class="lt">Ephemeral</div><div class="ls">nothing stored</div></div></div>
             <div class="layer gold" id="lyBes" style="grid-column:1/-1"><span class="li"></span><div><div class="lt">Behavioral entropy · the 4th pillar</div><div class="ls">are you behaving like yourself? — flags a valid-but-not-you message</div></div></div>
           </div>
-          <p class="hint">The 4th pillar implements <b>Behavioral Entropy Signatures</b> — Gary W. Floyd, Lumiea Systems Research Division · ThunderStruck Service LLC. Fallroom measures the behavioural domain only (keystroke &amp; message cadence), builds each person's baseline online, and <b>flags</b> a rhythm that diverges from theirs — it never blocks a cryptographically valid message. Its limits, plainly: the rhythm summary is measured by the <b>sender's own browser</b>, so it catches a stolen key used on this page as it is, not someone who also changes the page to send a fake summary; messages under 8 keystrokes are not scored; and each person's first 4 scored messages build their baseline, whoever types them.</p>
+          <p class="hint">The fourth check, after the signature (who sent it), the room key (who may read it) and the seal (that it belongs to this room), asks: is the sender typing like themselves? It implements <b>Behavioral Entropy Signatures</b> — Gary W. Floyd, Lumiea Systems Research Division · ThunderStruck Service LLC. Fallroom measures the behavioural domain only (keystroke &amp; message cadence), builds each person's baseline online, and <b>flags</b> a rhythm that diverges from theirs — it never blocks a cryptographically valid message. Its limits, plainly: the rhythm summary is measured by the <b>sender's own browser</b>, so it catches a stolen key used on this page as it is, not someone who also changes the page to send a fake summary; messages under 8 keystrokes are not scored; and each person's first 4 scored messages build their baseline, whoever types them.</p>
           <div class="selftest" id="stOut"></div>
         </div>
       </section>
@@ -1351,7 +1352,7 @@
     <li><b>Pick the group:</b> two to six people who already have a channel they trust (Signal, or in person) to pass invites on.</li>
     <li><b>Agree a room name and a long passphrase</b>, four or more random words, in person or over Signal. Never in the open.</li>
     <li><b>Each person opens the page</b>, from GitHub Pages or a copy on your own intranet served over HTTPS (the browser's cryptography only runs on a secure page), and presses <b>Run self-test</b>.</li>
-    <li><b>Connect</b>: one person invites each of the others, and you read the three words aloud.</li>
+    <li><b>Connect</b>: link everyone, one invite and one reply per link (a chain is enough: messages are passed along), and read the three words aloud.</li>
     <li><b>Use it for live sessions.</b> Nothing is kept, so anything that must be kept goes into your normal records afterwards.</li>
   </ol></div></section>
 
@@ -1394,11 +1395,11 @@
     <p>Supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>; start through that site. Support, any service level, warranty and liability are agreed per deployment, in each deployment's agreement. The software is MIT and keeps running without us.</p>
     <h3>Where it stops, answered straight</h3>
     <ul>
-      <li><b>The passphrase is the lock.</b> Someone who captures your traffic can try guesses offline; use four or more random words.</li>
-      <li><b>A signature proves a tab, not a person.</b> Someone at an unlocked machine can send as you.</li>
+      <li><b>The passphrase is the lock.</b> Everyone you connect receives the encrypted messages, even with the wrong passphrase, and can try guesses offline (each guess costs 310,000 rounds of PBKDF2): use four or more random words.</li>
+      <li><b>A signature proves a tab, not a person.</b> It shows which browser tab sent a message; someone at an unlocked machine can send as you, and anyone with the passphrase can join under a new name.</li>
       <li><b>The behavioural check trusts the sender's browser.</b> It catches a stolen key used on this page as it is, not someone who also changes the page to send a fake summary. Messages under 8 keystrokes are not scored, and each person's first 4 scored messages build their baseline, whoever types them.</li>
-      <li><b>Live only.</b> Everyone must be online at the same time; nothing is kept, so there is no history, search or file sharing.</li>
-      <li><b>A handful of people.</b> Every peer connects to every other; it is built for a small group, not a company.</li>
+      <li><b>Live only.</b> Everyone must be online at the same time; nothing is kept, so there is no history, search or file sharing. If a connection drops, that person shows as disconnected and stays out until you swap a new invite; it does not reconnect by itself.</li>
+      <li><b>A handful of people.</b> Each link between two people is set up by hand, with one invite and one reply; messages are passed on along the links, so a chain of links reaches everyone. With every link made by hand, it suits two to six people, not a company. There is no fixed limit.</li>
       <li><b>No independent security audit</b> has been done.</li>
     </ul>
     <h3>The case for the board</h3>
@@ -1408,8 +1409,10 @@
   <section class="card ex" id="ex-faq"><div class="hd"><h2>FAQ</h2></div><div class="bd"><dl>
     <dt><b>Who can read the room?</b></dt><dd>Anyone with the room name and the passphrase. No one else, including us.</dd>
     <dt><b>What if we lose the passphrase?</b></dt><dd>Nothing is stored, so nothing is lost: agree a new one and open a new room.</dd>
+    <dt><b>What if someone types it wrong?</b></dt><dd>They make a different key, so their three words will not match yours: read them aloud before you chat. Messages between them and the rest cannot be read, and show as a warning, never as text.</dd>
+    <dt><b>What if the passphrase leaks?</b></dt><dd>Stop using the room and agree a new passphrase: a new passphrase is a new room. Fallroom never stored the messages already sent, but anyone connected to the room who kept a copy of them, still encrypted, can read that copy with the old passphrase.</dd>
     <dt><b>What does the behavioural check keep of my typing?</b></dt><dd>Only the gaps between key presses are measured, in this page, never which keys. What leaves with a message is a summary: six bucket shares, one entropy figure and a few counts.</dd>
-    <dt><b>Does it work on phones?</b></dt><dd>In any current browser with WebRTC. Where the browser lacks Ed25519 it uses ECDSA P-256 instead.</dd>
+    <dt><b>Which browsers?</b></dt><dd>Current Chrome, Edge, Firefox and Safari, on a computer or a phone: they all have WebRTC and the Web Crypto it needs. Where a browser lacks Ed25519 it uses ECDSA P-256 instead. The page must be opened over HTTPS (or from the computer itself) for the browser to allow its cryptography.</dd>
     <dt><b>Does it need an account or the internet?</b></dt><dd>No account. On one network, nothing outside it; across networks, one STUN address lookup per person.</dd>
   </dl></div></section>
 
