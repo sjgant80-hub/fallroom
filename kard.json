@@ -21,9 +21,9 @@
       "localstorage": true
     },
     "proof": {
-      "workflows": 0,
-      "tests": 0
+      "workflows": 1,
+      "tests": 2
     }
   },
-  "fits": false
+  "fits": true
 }
